@@ -52,31 +52,20 @@ function checkAnswer(clickedButton) {
             $("#" + clickedButton).removeClass("correct")
             $("#" + clickedButton).removeClass("wrong")
         })
-        $("#back").click(function (){
-            $("#" + clickedButton).removeClass("correct")
-            $("#" + clickedButton).removeClass("wrong")
-        })
     }
     else {
         $("#" + clickedButton).addClass("wrong")
+        $("#" + gameAnswer[userAnswer.length -1]).addClass("correct")
         $("#next").click(function (){
             $("#" + clickedButton).removeClass("correct")
             $("#" + clickedButton).removeClass("wrong")
-        })
-        $("#back").click(function (){
-            $("#" + clickedButton).removeClass("correct")
-            $("#" + clickedButton).removeClass("wrong")
+            $("#" + gameAnswer[userAnswer.length -1]).removeClass("correct")
         })
     }
 
     
 }
 function navigate () {
-    $("#back").click(function () {
-        level--
-        questionGenerator2();
-    })
-
     $("#next").click(questionGenerator);
 }
 $("#navigate").hide()
@@ -88,13 +77,6 @@ function questionGenerator () {
     $("#start").text("Next")
 
     callOptions(level);
-    if (level === 1) {
-        $("#back").hide();
-    }
-    else {
-        $("#back").show();
-    }
-
     if (level === 10) {
         $("#finish").show();
         $("#next").hide();
@@ -105,26 +87,6 @@ function questionGenerator () {
     }
     if (level < 10) {
         $("#next").show();
-
-    }
-}
-function questionGenerator2 (currentLevel) {
-    currentLevel--
-    $("#question-h1").text("Question " + level)
-    $("#question").text(questions[level]);
-    $("#start").text("Next")
-
-    callOptions(level);
-    if (level === 1) {
-        $("#back").hide();
-        $("#next").show();
-    }
-    else {
-        $("#back").show();
-    }
-    if (level < 10) {
-        $("#next").show();
-        $("#finish").hide();
 
     }
 }

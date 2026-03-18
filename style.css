@@ -88,7 +88,7 @@ p {
 }
 #navigate{
     display: flex;
-    justify-content: space-between;
+    justify-content: right;
     align-items: center;
     width: 300px;
     
@@ -102,14 +102,6 @@ p {
     padding: 10px;
 }
 
-#back {
-    background-color: #2e6f57;
-    color: white;
-    border: solid 1px;
-    border-radius: 20px;
-    border-color: #2e6f57;
-    padding: 10px;
-}
 #finish {
     background-color: #2e6f57;
     color: white;
